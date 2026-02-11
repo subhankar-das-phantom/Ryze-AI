@@ -1,0 +1,38 @@
+.ui-table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #2a2a4a;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.ui-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.ui-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: #1a1a2e;
+    color: #a0a0c0;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #2a2a4a;
+}
+
+.ui-table td {
+    padding: 10px 16px;
+    color: #d0d0e8;
+    border-bottom: 1px solid #1e1e36;
+}
+
+.ui-table.striped tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.ui-table tr:hover td {
+    background: rgba(99, 102, 241, 0.04);
+}

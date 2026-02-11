@@ -1,0 +1,46 @@
+.ui-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.ui-input-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #a0a0c0;
+}
+
+.ui-input {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #2a2a4a;
+    background: #16162a;
+    color: #e0e0e0;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ui-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.ui-input.error {
+    border-color: #ef4444;
+}
+
+.ui-input.error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.ui-input-error {
+    font-size: 12px;
+    color: #ef4444;
+}
+
+.ui-input::placeholder {
+    color: #5a5a7a;
+}

@@ -1,0 +1,53 @@
+.ui-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  border-bottom: 1px solid #2a2a4a;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.ui-navbar.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ui-navbar__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+.ui-navbar__links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ui-navbar__link {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b0b0d0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+
+.ui-navbar__link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.ui-navbar__link.active {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}

@@ -1,0 +1,84 @@
+.code-editor {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #0a0a18;
+}
+
+.code-editor__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #12122a;
+    border-bottom: 1px solid #1e1e36;
+}
+
+.code-editor__title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8080a0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.code-editor__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.code-editor__btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #2a2a4a;
+    background: transparent;
+    color: #b0b0d0;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.code-editor__btn:hover {
+    background: #1e1e36;
+    color: #e0e0e0;
+}
+
+.code-editor__btn.active {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+.code-editor__textarea {
+    flex: 1;
+    padding: 16px;
+    background: #0a0a18;
+    color: #e0e0e0;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    tab-size: 2;
+    white-space: pre;
+    overflow: auto;
+}
+
+.code-editor__textarea::placeholder {
+    color: #3a3a5a;
+}
+
+.code-editor__empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3a3a5a;
+    font-size: 14px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    padding: 20px;
+    text-align: center;
+    line-height: 1.6;
+}

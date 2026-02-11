@@ -1,0 +1,45 @@
+.ui-card {
+    background: #1e1e36;
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #e0e0e0;
+    transition: box-shadow 0.2s;
+}
+
+.ui-card:hover {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ui-card.outlined {
+    background: transparent;
+    border: 1px solid #3a3a5a;
+}
+
+.ui-card.elevated {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.ui-card__header {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #2a2a4a;
+}
+
+.ui-card__body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c0c0d8;
+}
+
+.ui-card__footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #2a2a4a;
+    font-size: 13px;
+    color: #8080a0;
+}

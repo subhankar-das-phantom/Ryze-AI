@@ -1,0 +1,76 @@
+.ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, opacity 0.2s;
+    white-space: nowrap;
+}
+
+.ui-button:active {
+    transform: scale(0.97);
+}
+
+.ui-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Sizes */
+.ui-button.sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.ui-button.md {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+.ui-button.lg {
+    padding: 12px 24px;
+    font-size: 16px;
+}
+
+/* Variants */
+.ui-button.primary {
+    background: #6366f1;
+    color: #ffffff;
+}
+
+.ui-button.primary:hover:not(:disabled) {
+    background: #5558e6;
+}
+
+.ui-button.secondary {
+    background: #2a2a4a;
+    color: #c0c0e0;
+}
+
+.ui-button.secondary:hover:not(:disabled) {
+    background: #3a3a5a;
+}
+
+.ui-button.danger {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.ui-button.danger:hover:not(:disabled) {
+    background: #dc2626;
+}
+
+.ui-button.ghost {
+    background: transparent;
+    color: #b0b0d0;
+}
+
+.ui-button.ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.06);
+}
