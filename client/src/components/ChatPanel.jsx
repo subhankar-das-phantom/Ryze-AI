@@ -1,5 +1,54 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import './ChatPanel.css';
+
+/**
+ * Lightweight markdown renderer for chat messages.
+ * Handles: **bold**, *italic*, `code`, and newlines.
+ */
+function renderMarkdown(text) {
+  if (!text) return text;
+
+  // Split into paragraphs by double newline
+  const paragraphs = text.split(/\n{2,}/);
+
+  return paragraphs.map((para, pi) => {
+    // Process inline markdown
+    const parts = [];
+    const regex = /(\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`)|(\n)/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = regex.exec(para)) !== null) {
+      // Push text before the match
+      if (match.index > lastIndex) {
+        parts.push(para.slice(lastIndex, match.index));
+      }
+
+      if (match[2]) {
+        // **bold**
+        parts.push(<strong key={`${pi}-${match.index}`}>{match[2]}</strong>);
+      } else if (match[3]) {
+        // *italic*
+        parts.push(<em key={`${pi}-${match.index}`}>{match[3]}</em>);
+      } else if (match[4]) {
+        // `code`
+        parts.push(<code key={`${pi}-${match.index}`} className="chat-inline-code">{match[4]}</code>);
+      } else if (match[5]) {
+        // newline
+        parts.push(<br key={`${pi}-${match.index}`} />);
+      }
+
+      lastIndex = match.index + match[0].length;
+    }
+
+    // Push remaining text
+    if (lastIndex < para.length) {
+      parts.push(para.slice(lastIndex));
+    }
+
+    return <p key={pi} className="chat-paragraph">{parts}</p>;
+  });
+}
 
 export default function ChatPanel({ messages, loading, warnings, onSend }) {
   const [input, setInput] = useState('');
@@ -49,7 +98,7 @@ export default function ChatPanel({ messages, loading, warnings, onSend }) {
             key={i}
             className={`chat-message ${msg.role}${msg.content.startsWith('Error:') ? ' error' : ''}`}
           >
-            {msg.content}
+            {msg.role === 'assistant' ? renderMarkdown(msg.content) : msg.content}
           </div>
         ))}
         {loading && (

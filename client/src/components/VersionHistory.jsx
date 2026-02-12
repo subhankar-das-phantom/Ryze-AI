@@ -33,12 +33,21 @@ export default function VersionHistory({ history, currentVersionId, onRollback }
               <div
                 key={v.id}
                 className={`version-history__item${v.id === currentVersionId ? ' active' : ''}`}
-                onClick={() => v.id !== currentVersionId && onRollback(v.id)}
                 title={v.prompt}
               >
                 <span className="version-history__item-id">v{v.id}</span>
                 <span className="version-history__item-prompt">{truncatePrompt(v.prompt)}</span>
                 <span className="version-history__item-time">{formatTime(v.timestamp)}</span>
+                {v.id !== currentVersionId ? (
+                  <button
+                    className="version-history__restore-btn"
+                    onClick={(e) => { e.stopPropagation(); onRollback(v.id); }}
+                  >
+                    Restore
+                  </button>
+                ) : (
+                  <span className="version-history__current-badge">✓</span>
+                )}
               </div>
             ))}
           </div>

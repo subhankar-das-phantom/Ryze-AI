@@ -26,7 +26,7 @@ router.post('/generate', async (req, res) => {
     const prompt = sanitizePrompt(rawPrompt);
 
     // Determine if this is a modification (has previous state)
-    const latest = getLatestVersion();
+    const latest = await getLatestVersion();
     const previousPlan = latest?.plan || null;
     const previousCode = latest?.code || null;
     const isModification = !!previousPlan;
@@ -62,7 +62,7 @@ router.post('/generate', async (req, res) => {
     const explanation = await runExplainer(plan, isModification);
 
     // 5. Save version
-    const version = addVersion({ code, plan, prompt, explanation });
+    const version = await addVersion({ code, plan, prompt, explanation });
 
     console.log(`[Pipeline] Complete. Version #${version.id} saved.`);
 
@@ -92,8 +92,37 @@ router.post('/generate', async (req, res) => {
  * GET /api/history
  * Returns version history.
  */
-router.get('/history', (_req, res) => {
-  res.json({ history: getHistory() });
+router.get('/history', async (_req, res) => {
+  try {
+    const history = await getHistory();
+    res.json({ history });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch history', message: err.message });
+  }
+});
+
+/**
+ * GET /api/latest
+ * Returns the latest version's full data for restoring state on page refresh.
+ */
+router.get('/latest', async (_req, res) => {
+  try {
+    const latest = await getLatestVersion();
+    if (!latest) {
+      return res.json({ version: null });
+    }
+    res.json({
+      code: latest.code,
+      plan: latest.plan,
+      explanation: latest.explanation,
+      version: {
+        id: latest.id,
+        timestamp: latest.timestamp,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch latest', message: err.message });
+  }
 });
 
 /**
@@ -101,28 +130,32 @@ router.get('/history', (_req, res) => {
  * Rolls back to a specific version.
  * Body: { versionId: number }
  */
-router.post('/rollback', (req, res) => {
-  const { versionId } = req.body;
+router.post('/rollback', async (req, res) => {
+  try {
+    const { versionId } = req.body;
 
-  if (!versionId) {
-    return res.status(400).json({ error: 'versionId is required' });
+    if (!versionId) {
+      return res.status(400).json({ error: 'versionId is required' });
+    }
+
+    const version = await getVersion(versionId);
+    if (!version) {
+      return res.status(404).json({ error: `Version ${versionId} not found` });
+    }
+
+    // Return the version data without creating a new entry
+    res.json({
+      code: version.code,
+      plan: version.plan,
+      explanation: `Restored version #${versionId}. ${version.explanation}`,
+      version: {
+        id: version.id,
+        timestamp: version.timestamp,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Rollback failed', message: err.message });
   }
-
-  const version = getVersion(versionId);
-  if (!version) {
-    return res.status(404).json({ error: `Version ${versionId} not found` });
-  }
-
-  // Return the version data without creating a new entry
-  res.json({
-    code: version.code,
-    plan: version.plan,
-    explanation: `Restored version #${versionId}. ${version.explanation}`,
-    version: {
-      id: version.id,
-      timestamp: version.timestamp,
-    },
-  });
 });
 
 /**

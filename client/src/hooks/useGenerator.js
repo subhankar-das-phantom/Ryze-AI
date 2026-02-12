@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 
 const API_URL = '/api';
 
@@ -95,6 +95,26 @@ export default function useGenerator() {
       console.error('Failed to fetch history:', err);
     }
   }, []);
+
+  // On mount: load history and restore latest version from DB
+  useEffect(() => {
+    async function restore() {
+      await fetchHistory();
+      try {
+        const res = await fetch(`${API_URL}/latest`);
+        const data = await res.json();
+        if (data.version) {
+          setCode(data.code);
+          setPlan(data.plan);
+          setExplanation(data.explanation);
+          setCurrentVersionId(data.version.id);
+        }
+      } catch (err) {
+        console.error('Failed to restore latest version:', err);
+      }
+    }
+    restore();
+  }, [fetchHistory]);
 
   return {
     code,
